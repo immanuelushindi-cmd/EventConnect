@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --ink:     #0A0A0A;
+  --paper:   #F5F0EB;
+  --red:     #E8200A;
+  --red-dim: #B01A08;
+  --cream:   #FAF7F2;
+  --warm:    #EDE8E0;
+  --muted:   #8A8480;
+  --border:  #2A2A2A;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Barlow', system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Typography */
+.font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.02em; }
+.font-condensed { font-family: 'Barlow Condensed', sans-serif; }
+.font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: var(--red); }
+::selection { background: var(--red); color: white; }
+
+/* The main card style — stark bordered boxes */
+.ec-card {
+  background: #111;
+  border: 1px solid var(--border);
+  position: relative;
+  transition: all 0.2s ease;
+}
+.ec-card:hover {
+  border-color: var(--red);
+}
+.ec-card-light {
+  background: var(--cream);
+  border: 1px solid #D0C8BC;
+  color: var(--ink);
+}
+
+/* Red accent line — editorial detail */
+.red-rule {
+  display: block;
+  width: 100%;
+  height: 3px;
+  background: var(--red);
+}
+
+/* Category pill */
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: all 0.15s;
+}
+.cat-pill.active,
+.cat-pill:hover {
+  background: var(--red);
+  border-color: var(--red);
+  color: white;
+}
+
+/* Buttons */
+.btn-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--red);
+  color: white;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 28px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-red:hover { background: var(--red-dim); transform: translateY(-1px); }
+.btn-red:disabled { opacity: 0.5; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--paper);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 11px 27px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-outline:hover { border-color: var(--paper); }
+
+/* Input */
+.ec-input {
+  width: 100%;
+  background: #1A1A1A;
+  border: 1px solid var(--border);
+  border-bottom: 2px solid var(--border);
+  padding: 12px 14px;
+  color: var(--paper);
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.ec-input:focus { border-bottom-color: var(--red); }
+.ec-input::placeholder { color: #444; }
+
+/* Capacity bar */
+.cap-bar {
+  height: 3px;
+  background: #2A2A2A;
+  position: relative;
+  overflow: hidden;
+}
+.cap-fill {
+  height: 100%;
+  transition: width 1s ease;
+}
+
+/* Event number — big editorial index */
+.event-index {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: #1E1E1E;
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Ticker / marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.ticker-inner {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+.ticker-inner:hover { animation-play-state: paused; }
+
+/* Page enter */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fadeUp 0.4s ease both; }
+
+/* Modal backdrop */
+.modal-bg {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0,0,0,0.92);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+}
